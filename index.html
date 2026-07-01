@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal — Sorting Algorithm Visualizer</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="chassis">
+    <header class="faceplate">
+      <div class="brand">
+        <span class="brand-mark">◉</span>
+        <div class="brand-text">
+          <h1>SIGNAL</h1>
+          <p>sorting algorithm oscilloscope</p>
+        </div>
+      </div>
+      <div class="readout" id="readout">
+        <div class="readout-item">
+          <span class="readout-label">ALGO</span>
+          <span class="readout-value" id="readout-algo">BUBBLE</span>
+        </div>
+        <div class="readout-item">
+          <span class="readout-label">COMPARISONS</span>
+          <span class="readout-value" id="readout-comparisons">0000</span>
+        </div>
+        <div class="readout-item">
+          <span class="readout-label">SWAPS</span>
+          <span class="readout-value" id="readout-swaps">0000</span>
+        </div>
+        <div class="readout-item">
+          <span class="readout-label">STATUS</span>
+          <span class="readout-value" id="readout-status">IDLE</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <label class="control">
+        <span class="control-label">Algorithm</span>
+        <select id="algorithm-select">
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="insertion">Insertion Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="quick">Quick Sort</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span class="control-label">Array Size — <span id="size-value">60</span></span>
+        <input type="range" id="size-slider" min="10" max="150" value="60">
+      </label>
+
+      <label class="control">
+        <span class="control-label">Speed — <span id="speed-value">Fast</span></span>
+        <input type="range" id="speed-slider" min="1" max="4" value="3">
+      </label>
+
+      <div class="control control-buttons">
+        <button id="shuffle-btn" class="btn btn-ghost">New Array</button>
+        <button id="play-btn" class="btn btn-primary">▶ Run</button>
+      </div>
+    </section>
+
+    <main class="scope" id="scope">
+      <div class="grid-overlay"></div>
+      <div class="bars" id="bars"></div>
+    </main>
+
+    <footer class="legend">
+      <span class="legend-item"><span class="swatch swatch-default"></span>Unsorted</span>
+      <span class="legend-item"><span class="swatch swatch-compare"></span>Comparing</span>
+      <span class="legend-item"><span class="swatch swatch-swap"></span>Swapping</span>
+      <span class="legend-item"><span class="swatch swatch-pivot"></span>Pivot</span>
+      <span class="legend-item"><span class="swatch swatch-sorted"></span>Sorted</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
